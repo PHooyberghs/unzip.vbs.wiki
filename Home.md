@@ -10,9 +10,9 @@ vbscript, easy to use (few arguments), to extract from compressed folder only th
 Following criteria can be set to select the files to be extracted:
 * Size: limit that not should be exceeded by the file size (still to be checked: compressed size of uncompressed size)  
 * Type: file extensions to extract (or not, see later, when I'm not dead before completing :grimacing: )  
-> (file type selection by file header information would be more reliable,  
-> but a list with type header specifications is required and  
-> probably extraction has to be done before reading a file header is even possible)
+    > (file type selection by file header information would be more reliable,  
+    > but a list with type header specifications is required and  
+    > probably extraction has to be done before reading a file header is even possible)
 
 
 # Why  
