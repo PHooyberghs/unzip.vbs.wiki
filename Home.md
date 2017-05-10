@@ -8,7 +8,7 @@ vbscript, easy to use (few arguments), to extract from compressed folder only th
 
 # Criteria  
 Following criteria can be set to select the files to be extracted:
-* Size: limit that not should be exceeded by the file size (still to be checked: compressed size of uncompressed size)  
+* Size: limit that not should be exceeded by the file size (uncompressed size)  
 * Type: file extensions to extract (or not, see later, when I'm not dead before completing :grimacing: )  
     > (file type selection by file header information would be more reliable,  
     > but a list with type header specifications is required and  
@@ -31,5 +31,37 @@ EG projects are in fact also compressed folders, with an XML file that contains 
 
 And that's why I need the script.  
 
-Still to be added:
-# How to use
+# Log
+A log is created at the beginninbg of the script and updated during the execution.  
+The log contains information about the archive/compressed folder from which files will be extracted and the destination of the extraction.  
+
+For each file item in the archive/compressed folder the lof contains follwing information:  
+* the path to the item related to the acrchive/compressed folder as root, and therefore also tot the extraction root folder  
+* the uncompressed size  
+* the full qualified file system path to the extracted file
+
+# How to use  
+C:\Windows\System32\cscript [path to script]\unzip.vbs Compressed_Folder Extraction_Destination  
+    [/MSB:max_filesize_bytes] [/FEF:"reg_exp_extension_filter"] [/FO]  
+>     When the optional argument 'MSB' not is used or set to '0' (zero), ther is no filter on file size  
+  
+>     The '/FO' optional argument determines that files having an extension meeting  
+>     the extension filter will **NOT** be extracted  
+
+
+samples (Fictional paths and files):  
+    sample 1:  
+>     C:\Windows\System32\cscript c:\Users\abc.home\Documents\unzip.vbs  
+>     "\\srv_loc\archives\Users\bcd\books.tmp" "\\bcd.home\family\Users\HSP\Documents\test_unzip"  
+>     /MSB:1000000 /FEF:"(^ACCDB$)|(^XLSX$)|(^TXT$)" /FO
+
+    The script wil attempt to extract from "\\srv_loc\archives\Users\bcd\books.tmp" all files with a size not exceeding  
+    1000000 bytes and not having the extensions ACCDB, XLSX or TXT (the /FO option)  
+  
+sample 2
+>     C:\Windows\System32\cscript c:\Users\abc.home\Documents\unzip.vbs  
+>     "\\srv_loc\archives\Users\bcd\books.tmp" "\\bcd.home\family\Users\HSP\Documents\test_unzip"  
+>     /MSB:1000000 /FEF:"(^ACCDB$)|(^XLSX$)|(^TXT$)" /FO
+
+    The script wil attempt to extract from "\\srv_loc\archives\Users\bcd\books.tmp" all files with a size not exceeding  
+    1000000 bytes and not having the extensions ACCDB, XLSX or TXT (the /FO option)
