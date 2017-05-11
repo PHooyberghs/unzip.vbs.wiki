@@ -1,3 +1,11 @@
+# Credits
+> I've learned a lot from scripts by Rob van der Woude  
+> [Rob van der Woude's Scripting Pages](www.robvanderwoude.com)  
+> In particular, these pages  
+> * http://www.robvanderwoude.com/vbstech_databases_access.php
+> * http://www.robvanderwoude.com/vbstech_files_zip.php  
+
+
 # Context
 ***
 Windows
